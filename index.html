@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gautier Métallerie Chaudronnerie - Structures Métalliques Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-gray: #3B3737;
+            --light-gray: #B0A5A5;
+            --white: #FFFFFF;
+            --gold: #B57214;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--white);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(59, 55, 55, 0.98);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #000000;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            background-color: var(--gold);
+            color: var(--dark-gray) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 3px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background-color: #a5641a;
+            color: var(--white) !important;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(59, 55, 55, 0.5), rgba(59, 55, 55, 0.5)), url('escalier1.webp') center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background-color: rgba(181, 114, 20, 0.05);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+            font-weight: 400;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 3px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            background-color: #a5641a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(181, 114, 20, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 0.8rem 2rem;
+            border-radius: 3px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--gold);
+            color: var(--white);
+        }
+
+        /* Sections générales */
+        section {
+            padding: 5rem 0;
+            opacity: 0;
+            animation: fadeIn 0.8s ease both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        section:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        section:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        section:nth-child(5) {
+            animation-delay: 0.8s;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--dark-gray);
+            font-weight: 400;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+
+        /* Prestations */
+        #prestations {
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background-color: #f9f9f9;
+            padding: 2.5rem;
+            border-radius: 3px;
+            border-left: 4px solid var(--gold);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .service-card p {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Réalisations */
+        #realisations {
+            background-color: #fafafa;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 3px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #d0d0d0 100%);
+            aspect-ratio: 1/1;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #3B3737 0%, #B0A5A5 100%);
+            color: var(--white);
+            font-size: 3rem;
+            font-weight: 300;
+        }
+
+        /* Témoignages */
+        #temoignages {
+            background-color: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 3px;
+            border-top: 4px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stars {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--light-gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-project {
+            color: var(--light-gray);
+            font-size: 0.85rem;
+        }
+
+        /* Formulaire */
+        #contact {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ececec 100%);
+        }
+
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 3px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+            transition: border-color 0.3s ease;
+            background-color: var(--white);
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(181, 114, 20, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 3px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            margin-top: 1rem;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #a5641a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(181, 114, 20, 0.3);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-logo {
+            margin-bottom: 1.5rem;
+            max-width: 150px;
+        }
+
+        .footer-logo img {
+            width: 100%;
+            height: auto;
+            border-radius: 3px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .footer-section p {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        .contact-info-item i {
+            color: var(--gold);
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(181, 114, 20, 0.2);
+            border-radius: 3px;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--gold);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(181, 114, 20, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--light-gray);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            .services-grid,
+            .gallery-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Animations au scroll */
+        .fade-in-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Message de succès */
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 3px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 500;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">GMC</div>
+            <ul>
+                <li><a href="#prestations">Prestations</a></li>
+                <li><a href="#realisations">Réalisations</a></li>
+                <li><a href="#temoignages">Témoignages</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>L'art de <strong><em>transformer</em></strong> votre espace</h1>
+            <p>Structures métalliques, escaliers et garde-corps sur mesure</p>
+            <a href="#contact" class="btn-primary">Demander une consultation gratuite</a>
+        </div>
+    </section>
+
+    <!-- Prestations -->
+    <section id="prestations">
+        <div class="container">
+            <h2>Nos Prestations</h2>
+            <div class="services-grid">
+                <div class="service-card fade-in-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Aménagements Intérieurs</h3>
+                    <p>Escaliers en fer forgé, rampes élégantes, verrières industrielles et garde-corps sophistiqués pour sublimer votre intérieur avec style et sécurité.</p>
+                </div>
+                <div class="service-card fade-in-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3>Aménagements Extérieurs</h3>
+                    <p>Pergolas design, portails forgés, clôtures sur mesure et structures métalliques qui embellissent votre espace extérieur avec élégance.</p>
+                </div>
+                <div class="service-card fade-in-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h3>Projets Sur-Mesure</h3>
+                    <p>Concrétisez votre vision unique avec nos créations entièrement personnalisées. Du concept au réalisation, nous donnons vie à vos projets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Réalisations -->
+    <section id="realisations">
+        <div class="container">
+            <h2>Nos Réalisations</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in-on-scroll">
+                    <img src="image1.jpg" alt="Réalisation 1">
+                </div>
+                <div class="gallery-item fade-in-on-scroll">
+                    <img src="image2.jpg" alt="Réalisation 2">
+                </div>
+                <div class="gallery-item fade-in-on-scroll">
+                    <img src="image3.jpg" alt="Réalisation 3">
+                </div>
+                <div class="gallery-item fade-in-on-scroll">
+                    <img src="image4.jpg" alt="Réalisation 4">
+                </div>
+                <div class="gallery-item fade-in-on-scroll">
+                    <img src="image5.jpg" alt="Réalisation 5">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section id="temoignages">
+        <div class="container">
+            <h2>Témoignages de Nos Clients</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in-on-scroll">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Gautier Métallerie a transformé notre escalier en véritable œuvre d'art. Professionnalisme et qualité au rendez-vous. Je recommande vivement !"</p>
+                    <div class="testimonial-author">Sophie Martin</div>
+                    <div class="testimonial-project">Projet : Escalier Intérieur</div>
+                </div>
+                <div class="testimonial-card fade-in-on-scroll">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Notre pergola crée l'ambiance parfaite dans le jardin. L'équipe a écouté nos souhaits et livré un résultat dépassant nos attentes."</p>
+                    <div class="testimonial-author">Laurent Dupont</div>
+                    <div class="testimonial-project">Projet : Pergola Extérieure</div>
+                </div>
+                <div class="testimonial-card fade-in-on-scroll">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Rénovation complète de notre maison avec verrière et garde-corps. Travail impeccable et suivi excellent du début à la fin."</p>
+                    <div class="testimonial-author">Isabelle Lefebvre</div>
+                    <div class="testimonial-project">Projet : Rénovation Complète</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <h2>Demander une Consultation Gratuite</h2>
+                <div class="success-message" id="successMessage">
+                    Votre demande a été envoyée avec succès ! Nous vous contacterons très rapidement.
+                </div>
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nom complet *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Numéro de téléphone *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectType">Type de projet *</label>
+                            <select id="projectType" name="projectType" required>
+                                <option value="">Sélectionnez un type de projet</option>
+                                <option value="conseils">Conseils aménagements</option>
+                                <option value="piece">Projet pièce</option>
+                                <option value="renovation">Rénovation complète</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Votre message *</label>
+                        <textarea id="message" name="message" required placeholder="Décrivez votre projet ou vos besoins..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Envoyer ma demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="logo1.jpg" alt="Gautier Métallerie Chaudronnerie">
+                </div>
+                <p>Structures métalliques haut de gamme, escaliers, garde-corps, pergolas et verrières. Créer des espaces uniques depuis le Havre.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Le Havre</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:gautiermc.contact@gmail.com">gautiermc.contact@gmail.com</a>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+33686816419">06 86 81 64 19</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Suivez-nous</h3>
+                <p>Découvrez nos dernières réalisations et inspirations sur nos réseaux.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/Gautier_metallerie" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com" target="_blank" title="Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="https://www.linkedin.com" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Gautier Métallerie Chaudronnerie. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Gestion du formulaire
+        const form = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Récupérer les données du formulaire
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                projectType: document.getElementById('projectType').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Validation basique
+            if (!formData.name || !formData.email || !formData.phone || !formData.projectType || !formData.message) {
+                alert('Veuillez remplir tous les champs requis.');
+                return;
+            }
+
+            // Validation email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(formData.email)) {
+                alert('Veuillez entrer une adresse email valide.');
+                return;
+            }
+
+            // Validation téléphone (format simple)
+            const phoneRegex = /^[0-9\s\-\+\(\)]{10,}$/;
+            if (!phoneRegex.test(formData.phone)) {
+                alert('Veuillez entrer un numéro de téléphone valide.');
+                return;
+            }
+
+            // Simulation d'envoi (en production, il faudrait utiliser une API backend)
+            console.log('Demande de contact:', formData);
+
+            // Afficher le message de succès
+            successMessage.style.display = 'block';
+
+            // Réinitialiser le formulaire
+            form.reset();
+
+            // Masquer le message après 5 secondes
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+
+            // Scroll vers le message de succès
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Animations au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
